@@ -1,8 +1,6 @@
 name: Check PR
 
-on:
-  pull_request:
-  workflow_dispatch:
+on: [pull_request]
 
 jobs:
   run-ci:
@@ -25,15 +23,9 @@ jobs:
       - name: Check new Markdown paths
         shell: bash
         env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            bash .github/scripts/check-markdown-paths.sh "${PR_BASE_SHA:?}" "${PR_HEAD_SHA:?}"
-          else
-            bash .github/scripts/check-markdown-paths.sh "refs/remotes/origin/${DEFAULT_BRANCH:?}" "$GITHUB_SHA"
-          fi
+        run: bash .github/scripts/check-markdown-paths.sh "${PR_BASE_SHA:?}" "${PR_HEAD_SHA:?}"
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
