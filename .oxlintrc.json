@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["import", "typescript", "react", "nextjs", "unicorn"],
+  "jsPlugins": ["./lint/react-policy.js"],
   "categories": {
     "correctness": "off"
   },
@@ -9,6 +10,7 @@
     "serviceworker": true
   },
   "rules": {
+    "starter/no-react-use-effect": "error",
     "constructor-super": "error",
     "for-direction": "error",
     "no-async-promise-executor": "error",

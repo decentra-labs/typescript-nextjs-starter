@@ -117,6 +117,9 @@ List of websites that started off with Next.js TypeScript Starter:
 - `pnpm format:check` — Check Oxfmt list of files that need to be formatted.
 - `pnpm format:ci` — Oxfmt check for CI.
 
+Oxlint rejects React `useEffect` imports (including aliases) and direct access or destructuring
+from default and namespace React imports, including string-literal property access.
+
 ### Path Mapping
 
 TypeScript are pre-configured with custom path mappings. To import components or files, use the `@` prefix.
