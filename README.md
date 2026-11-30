@@ -118,7 +118,12 @@ List of websites that started off with Next.js TypeScript Starter:
 - `pnpm format:ci` — Oxfmt check for CI.
 
 Oxlint rejects React `useEffect` imports (including aliases) and direct access or destructuring
-from default and namespace React imports, including string-literal property access.
+from default and namespace React imports, including string-literal property access. The rule checks static imports and direct property
+access. It does not trace React through intermediate variables or evaluate dynamic property keys.
+
+Pull request CI permits edits and deletions of existing Markdown files. It rejects new
+paths ending in `.md`, `.markdown`, or `.mdx` regardless of case, including paths
+created by renaming or copying files.
 
 ### Path Mapping
 
